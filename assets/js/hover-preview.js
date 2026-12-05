@@ -87,7 +87,13 @@
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest("a.internal-link")) hide()
   })
-  window.addEventListener("scroll", hide, true)
+  /* Only a real page scroll closes the preview. Scrolling inside the popover
+     must NOT close it (the previous capture listener killed every wheel). */
+  window.addEventListener("scroll", function (e) {
+    var t = e.target
+    if (popover && t && t.nodeType === 1 && popover.contains(t)) return
+    hide()
+  }, true)
   window.addEventListener("resize", hide)
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide() })
 })()

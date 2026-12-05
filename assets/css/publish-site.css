@@ -67,7 +67,7 @@ mark[data-highlight] {
    preview). Re-enable it with a more specific selector. */
 .popover.hover-popover {
   --popover-width: 450px;
-  --popover-height: 400px;
+  --popover-height: min(60vh, 560px);
   --file-margins: 18px 22px;
   display: flex !important;
   position: fixed;
@@ -80,7 +80,7 @@ mark[data-highlight] {
   pointer-events: auto;
 }
 .popover.hover-popover > * { width: 100%; }
-.popover.hover-popover .markdown-embed { max-height: 400px; overflow: auto; }
+.popover.hover-popover .markdown-embed { max-height: var(--popover-height); overflow: auto; }
 .popover.hover-popover .mod-header .page-header { margin: 0 0 0.5em; font-size: 1.25em; }
 .popover.hover-popover .el-p > p { margin: 0.35em 0; }
 @media (max-width: 750px) {
@@ -91,3 +91,32 @@ mark[data-highlight] {
 .graph-view-outer > .published-section-header { display: flex; align-items: center; gap: 6px; }
 .graph-view-outer .published-section-header-icon { display: inline-flex; align-items: center; }
 .callout-title-inner > p { display: inline; margin: 0; }
+
+/* ---- collapse: scraped CSS only rotates the arrows, hide the content too ---- */
+.tree-item.is-collapsed > .tree-item-children { display: none; }
+.callout.is-collapsed > .callout-content { display: none; }
+
+/* ---- site name: image lockup removed, real text at reference size ---- */
+.site-header-text {
+  display: block !important;
+  flex: 1 0 0;
+  order: 1;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--site-name-color);
+  font-weight: var(--site-name-weight);
+  text-decoration: none;
+}
+.site-header .clickable-icon { order: 2; margin-left: auto; margin-right: 4px; }
+/* Keep the site name above the directory, just drop the image lockup. */
+.site-body-left-column-site-name {
+  display: block !important;
+  font-size: 22px;
+  line-height: 1.2;
+  text-align: center;
+  padding: 6px 0 18px;
+}
+
+/* ---- hover preview: independent scrolling, no page freeze ---- */
+.popover.hover-popover .markdown-embed { overscroll-behavior: auto; scrollbar-width: thin; }
+.popover.hover-popover .markdown-preview-sizer { padding-bottom: 8px; }

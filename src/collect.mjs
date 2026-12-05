@@ -85,6 +85,32 @@ export async function collect(cfg) {
     })
   }
 
+  // Empty content is a valid state (fresh deploy): emit one blank home page
+  // instead of failing, so GitHub Pages never serves a 404 for "/".
+  if (!pages.length) {
+    const name = String(cfg.siteName || "Publish")
+    pages.push({
+      rel: "index.md",
+      slugPath: "index",
+      basename: "index",
+      frontmatter: { title: name, permalink: "/" },
+      yaml: "",
+      title: name,
+      description: "",
+      aliases: [],
+      tags: [],
+      permalink: "/",
+      isHome: true,
+      outRel: "index.html",
+      outDir: "",
+      depth: 0,
+      rootRel: "./",
+      body: "",
+      headings: [],
+      plainText: "",
+    })
+  }
+
   const lookup = new Map()
   const put = (key, page) => {
     const k = normKey(key)
