@@ -578,7 +578,7 @@
         ctx.fillText(n.label, x, y + size + 4 * nodeScale + (isHiNode ? 15 : 0));
       }
     }
-    // Powered by Obsidian
+    // Project watermark
     if (cols.text) {
       ctx.font = '12px ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Inter", sans-serif';
       ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';

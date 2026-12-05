@@ -87,7 +87,7 @@ export function renderPage(page, site, bodyHtml, cfg) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(page.title)} - ${escapeHtml(cfg.siteName)}</title>
+<title>${escapeHtml(page.title === cfg.siteName ? cfg.siteName : `${page.title} - ${cfg.siteName}`)}</title>
 <link rel="icon" type="image/x-icon" href="${r}assets/img/favicon.ico">
 <link rel="icon" type="image/x-icon" sizes="96x96" href="${r}assets/img/favicon-96x96.png">
 <link rel="stylesheet" href="${r}assets/css/app.css">
